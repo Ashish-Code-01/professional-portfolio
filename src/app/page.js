@@ -1,13 +1,13 @@
 "use client";
 import Typed from 'typed.js';
 import { useEffect, useRef } from 'react';
-import { projects } from './project/page';
+import { projects } from './project/projects';
 import Image from 'next/image';
 import Link from 'next/link';
 import { FaGithub, FaExternalLinkAlt } from 'react-icons/fa';
 import { motion } from 'framer-motion';
 // Ensure this path is correct based on your file structure
-import { plans } from './services/page';
+import { plans } from './services/plans';
 
 const getProjectSummary = (description) => {
   const firstSentence = description.match(/^.*?[.!?](?:\s|$)/)?.[0]?.trim();
