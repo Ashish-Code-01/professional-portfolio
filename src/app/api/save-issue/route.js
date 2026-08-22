@@ -9,19 +9,26 @@ export async function POST(request) {
     if (!issue) {
       return NextResponse.json({ error: 'Issue description is required' }, { status: 400 });
     }
-    // Configure nodemailer transporter
+    const mailUser = process.env.ISSUE_MAIL_USER;
+    const mailPassword = process.env.ISSUE_MAIL_PASSWORD;
+    const mailRecipient = process.env.ISSUE_MAIL_RECIPIENT;
+
+    if (!mailUser || !mailPassword || !mailRecipient) {
+      return NextResponse.json({ error: 'Issue reporting is not configured' }, { status: 503 });
+    }
+
     const transporter = nodemailer.createTransport({
       service: 'gmail',
       auth: {
-        user: 'ecommersw@gmail.com',
-        pass: 'vyjb vohc csdl fcjn'
+        user: mailUser,
+        pass: mailPassword
       }
     });
 
     // Setup email data
     const mailOptions = {
-      from: 'ecommersw@gmail.com',
-      to: 'tanujgaming87@gmail.com',
+      from: mailUser,
+      to: mailRecipient,
       subject: 'New Issue Reported from Portfolio Website',
       text: `Issue: ${issue}\n\nReported by: ${email || 'Anonymous'}\nTimestamp: ${timestamp}`,
       html: `

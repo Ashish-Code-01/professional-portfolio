@@ -1,6 +1,6 @@
 "use client"
 import Link from 'next/link'
-import { FaGithub, FaLinkedin, FaTwitter, FaInstagram } from 'react-icons/fa'
+import { FaGithub, FaInstagram } from 'react-icons/fa'
 import { motion } from 'framer-motion'
 
 const Footer = () => {
@@ -26,42 +26,50 @@ const Footer = () => {
     };
 
     return (
-        <footer className="bg-gray-900 text-gray-300">
+        <footer className="bg-[#090c10] text-gray-300 border-t border-white/10">
             <motion.div
-                className="max-w-7xl mx-auto px-4 py-8"
+                className="max-w-6xl mx-auto px-4 py-12"
                 variants={containerVariants}
                 initial="hidden"
                 whileInView="visible"
                 viewport={{ once: true, amount: 0.3 }} >
-                <div className="flex flex-col md:flex-row justify-between items-center gap-4">
+                <div className="grid grid-cols-1 md:grid-cols-[1.2fr_1fr_auto] items-start gap-10">
                     <motion.div variants={itemVariants}>
-                        <h3 className="text-xl font-bold text-white">Ashish Vishwakarama</h3>
-                        <p className="text-sm">Full Stack Developer</p>
+                        <Link href="/" className="flex items-center gap-2 text-white text-base font-bold tracking-tight">
+                            <span className="flex items-center justify-center w-8 h-8 rounded-md bg-[#c8f169] text-[#090c10] font-black">AV</span>
+                            <span>Ashish<span className="text-[#c8f169]">.</span></span>
+                        </Link>
+                        <p className="text-sm text-gray-500 mt-4 max-w-xs">Building useful digital products with thoughtful interfaces and dependable code.</p>
                     </motion.div>
-                    <motion.div className="flex gap-6" variants={containerVariants}>
+                    <motion.div className="grid grid-cols-2 gap-x-8 gap-y-3 text-sm" variants={containerVariants}>
                         <motion.div variants={itemVariants}>
-                            <Link href="/" className="hover:text-blue-500 transition-colors">
+                            <Link href="/" className="hover:text-[#c8f169] transition-colors">
                                 Home
                             </Link>
                         </motion.div>
                         <motion.div variants={itemVariants}>
-                            <Link href="/about" className="hover:text-blue-500 transition-colors">
+                            <Link href="/about" className="hover:text-[#c8f169] transition-colors">
                                 About
                             </Link>
                         </motion.div>
                         <motion.div variants={itemVariants}>
-                            <Link href="/project" className="hover:text-blue-500 transition-colors">
+                            <Link href="/project" className="hover:text-[#c8f169] transition-colors">
                                 Projects
                             </Link>
                         </motion.div>
                         <motion.div variants={itemVariants}>
-                            <Link href="/contact" className="hover:text-blue-500 transition-colors">
+                            <Link href="/contact" className="hover:text-[#c8f169] transition-colors">
                                 Contact
                             </Link>
                         </motion.div>
                         <motion.div variants={itemVariants}>
-                            <Link href="/services" className="hover:text-blue-500 transition-colors">
+                            <Link href="/services" className="hover:text-[#c8f169] transition-colors">
                                 Services
+                            </Link>
+                        </motion.div>
+                        <motion.div variants={itemVariants}>
+                            <Link href="/blog" className="hover:text-[#c8f169] transition-colors">
+                                Blog
                             </Link>
                         </motion.div>
                     </motion.div>
@@ -70,37 +78,17 @@ const Footer = () => {
                             href="https://github.com/Ashish-Code-01"
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="hover:text-blue-500 transition-colors"
+                            className="hover:text-[#c8f169] transition-colors"
                             aria-label="GitHub"
                             variants={socialIconVariants}
                         >
                             <FaGithub size={24} />
                         </motion.a>
                         <motion.a
-                            href="https://linkedin.com/in/yourusername"
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="hover:text-blue-500 transition-colors"
-                            aria-label="LinkedIn"
-                            variants={socialIconVariants}
-                        >
-                            <FaLinkedin size={24} />
-                        </motion.a>
-                        <motion.a
-                            href="https://twitter.com/yourusername"
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="hover:text-blue-500 transition-colors"
-                            aria-label="Twitter"
-                            variants={socialIconVariants}
-                        >
-                            <FaTwitter size={24} />
-                        </motion.a>
-                        <motion.a
                             href="https://instagram.com/ashish_s_vishw.akarma"
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="hover:text-blue-500 transition-colors"
+                            className="hover:text-[#c8f169] transition-colors"
                             aria-label="Instagram"
                             variants={socialIconVariants}
                         >
@@ -109,11 +97,11 @@ const Footer = () => {
                     </motion.div>
                 </div>
                 <motion.div
-                    className="mt-8 pt-8 border-t border-gray-800 text-center"
+                    className="mt-10 pt-6 border-t border-white/10 text-center"
                     variants={itemVariants}
                 >
                     <p className="text-sm">
-                        © {new Date().getFullYear()} Ashish Vishwakarama. All rights reserved.
+                        © {new Date().getFullYear()} Ashish Vishwakarma. All rights reserved.
                     </p>
                 </motion.div>
             </motion.div>

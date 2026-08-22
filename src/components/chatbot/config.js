@@ -60,10 +60,11 @@ const config = {
     ],
     customStyles: {
         botMessageBox: {
-            backgroundColor: "#376B7E",
+            backgroundColor: "#c8f169",
+            color: "#090c10",
         },
         chatButton: {
-            backgroundColor: "#376B7E",
+            backgroundColor: "#c8f169",
         },
     },
 };

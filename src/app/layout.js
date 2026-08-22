@@ -18,7 +18,7 @@ const geistMono = Geist_Mono({
 
 export const metadata = {
   title: "Ashish Vishwakarma Portfolio",
-  description: "This is the personal portfolio for the Full Stack Web Debeloper",
+  description: "Personal portfolio of Ashish Vishwakarma, a full-stack web developer.",
 };
 
 export default function RootLayout({ children }) {

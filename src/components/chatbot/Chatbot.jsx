@@ -6,7 +6,7 @@ import config from './config';
 import MessageParser from './MessageParser';
 import ActionProvider from './ActionProvider';
 import { FaComments } from 'react-icons/fa';
-import { motion, AnimatePresence } from 'framer-motion'; 
+import { motion, AnimatePresence } from 'framer-motion';
 
 const Chatbot = () => {
   const [showBot, setShowBot] = useState(false);
@@ -53,7 +53,7 @@ const Chatbot = () => {
       <AnimatePresence>
         {showBot && (
           <motion.div
-            className="chatbot-box"
+            className="chatbot-box border border-white/10"
             initial="hidden"
             animate="visible"
             exit="exit"

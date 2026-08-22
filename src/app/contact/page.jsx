@@ -1,7 +1,7 @@
 "use client"
 import React, { useState } from 'react'
 import { FaEnvelope, FaPhone, FaMapMarkerAlt, FaLinkedin, FaGithub, FaTwitter, FaInstagram } from 'react-icons/fa'
-import Loader from '@/components/Loader'
+import Loader from '../../components/Loader'
 import { motion } from 'framer-motion' // Import motion
 
 const ContactPage = () => {
