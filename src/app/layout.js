@@ -1,10 +1,7 @@
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import Navbar from "./components/Navbar.jsx";
-import Footer from "./components/Foorter.jsx";
-import { Suspense } from 'react';
-import Loading from '../components/Loader';
-import Chatbot from "../components/chatbot/Chatbot";
+import Footer from "./components/Footer.jsx";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -17,22 +14,26 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata = {
-  title: "Ashish Vishwakarma Portfolio",
-  description: "Personal portfolio of Ashish Vishwakarma, a full-stack web developer.",
+  title: {
+    default: "Ashish Vishwakarma | Full-stack developer",
+    template: "%s | Ashish Vishwakarma",
+  },
+  description:
+    "Portfolio of Ashish Vishwakarma, a full-stack developer in Mumbai, India. Explore selected projects, technical skills, and contact details.",
 };
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en">
+    <html lang="en" data-scroll-behavior="smooth">
       <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
+        className={`${geistSans.variable} ${geistMono.variable} antialiased font-sans`}
       >
-        <Suspense fallback={<Loading />}>
-          <Navbar />
-          {children}
-          <Footer />
-          <Chatbot />
-        </Suspense>
+        <a className="skip-link" href="#main-content">
+          Skip to content
+        </a>
+        <Navbar />
+        <div id="main-content">{children}</div>
+        <Footer />
       </body>
     </html>
   );

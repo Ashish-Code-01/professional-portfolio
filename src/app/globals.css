@@ -1,410 +1,52 @@
 @import "tailwindcss";
-@import "tw-animate-css";
-
-@custom-variant dark (&:is(.dark *));
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
+  --color-background: #0e100e;
+  --color-foreground: #f4f4ef;
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
-  --color-sidebar-ring: var(--sidebar-ring);
-  --color-sidebar-border: var(--sidebar-border);
-  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
-  --color-sidebar-accent: var(--sidebar-accent);
-  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
-  --color-sidebar-primary: var(--sidebar-primary);
-  --color-sidebar-foreground: var(--sidebar-foreground);
-  --color-sidebar: var(--sidebar);
-  --color-chart-5: var(--chart-5);
-  --color-chart-4: var(--chart-4);
-  --color-chart-3: var(--chart-3);
-  --color-chart-2: var(--chart-2);
-  --color-chart-1: var(--chart-1);
-  --color-ring: var(--ring);
-  --color-input: var(--input);
-  --color-border: var(--border);
-  --color-destructive: var(--destructive);
-  --color-accent-foreground: var(--accent-foreground);
-  --color-accent: var(--accent);
-  --color-muted-foreground: var(--muted-foreground);
-  --color-muted: var(--muted);
-  --color-secondary-foreground: var(--secondary-foreground);
-  --color-secondary: var(--secondary);
-  --color-primary-foreground: var(--primary-foreground);
-  --color-primary: var(--primary);
-  --color-popover-foreground: var(--popover-foreground);
-  --color-popover: var(--popover);
-  --color-card-foreground: var(--card-foreground);
-  --color-card: var(--card);
-  --radius-sm: calc(var(--radius) - 4px);
-  --radius-md: calc(var(--radius) - 2px);
-  --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) + 4px);
 }
 
-:root {
-  --radius: 0.625rem;
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.145 0 0);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.145 0 0);
-  --primary: oklch(0.205 0 0);
-  --primary-foreground: oklch(0.985 0 0);
-  --secondary: oklch(0.97 0 0);
-  --secondary-foreground: oklch(0.205 0 0);
-  --muted: oklch(0.97 0 0);
-  --muted-foreground: oklch(0.556 0 0);
-  --accent: oklch(0.97 0 0);
-  --accent-foreground: oklch(0.205 0 0);
-  --destructive: oklch(0.577 0.245 27.325);
-  --border: oklch(0.922 0 0);
-  --input: oklch(0.922 0 0);
-  --ring: oklch(0.708 0 0);
-  --chart-1: oklch(0.646 0.222 41.116);
-  --chart-2: oklch(0.6 0.118 184.704);
-  --chart-3: oklch(0.398 0.07 227.392);
-  --chart-4: oklch(0.828 0.189 84.429);
-  --chart-5: oklch(0.769 0.188 70.08);
-  --sidebar: oklch(0.985 0 0);
-  --sidebar-foreground: oklch(0.145 0 0);
-  --sidebar-primary: oklch(0.205 0 0);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.97 0 0);
-  --sidebar-accent-foreground: oklch(0.205 0 0);
-  --sidebar-border: oklch(0.922 0 0);
-  --sidebar-ring: oklch(0.708 0 0);
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.145 0 0);
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
 }
 
-.dark {
-  --background: oklch(0.145 0 0);
-  --foreground: oklch(0.985 0 0);
-  --card: oklch(0.205 0 0);
-  --card-foreground: oklch(0.985 0 0);
-  --popover: oklch(0.205 0 0);
-  --popover-foreground: oklch(0.985 0 0);
-  --primary: oklch(0.922 0 0);
-  --primary-foreground: oklch(0.205 0 0);
-  --secondary: oklch(0.269 0 0);
-  --secondary-foreground: oklch(0.985 0 0);
-  --muted: oklch(0.269 0 0);
-  --muted-foreground: oklch(0.708 0 0);
-  --accent: oklch(0.269 0 0);
-  --accent-foreground: oklch(0.985 0 0);
-  --destructive: oklch(0.704 0.191 22.216);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.556 0 0);
-  --chart-1: oklch(0.488 0.243 264.376);
-  --chart-2: oklch(0.696 0.17 162.48);
-  --chart-3: oklch(0.769 0.188 70.08);
-  --chart-4: oklch(0.627 0.265 303.9);
-  --chart-5: oklch(0.645 0.246 16.439);
-  --sidebar: oklch(0.205 0 0);
-  --sidebar-foreground: oklch(0.985 0 0);
-  --sidebar-primary: oklch(0.488 0.243 264.376);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.269 0 0);
-  --sidebar-accent-foreground: oklch(0.985 0 0);
-  --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.556 0 0);
+body {
+  min-height: 100vh;
+  background-color: #0e100e;
+  color: #f4f4ef;
 }
 
-@layer base {
-  * {
-    margin: 0px;
-    padding: 0px;
-    -ms-overflow-style: none;
-    scrollbar-width: none;
-  }
-
-  body {
-    background: #090c10;
-    color: #f5f7f8;
-  }
-
-  .developer-grid {
-    background-image: linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
-    background-size: 48px 48px;
-  }
-
-  .status-dot {
-    animation: pulse-status 2s ease-in-out infinite;
-  }
-
-  @keyframes pulse-status {
-
-    0%,
-    100% {
-      box-shadow: 0 0 0 0 rgba(200, 241, 105, 0.45);
-    }
-
-    50% {
-      box-shadow: 0 0 0 6px rgba(200, 241, 105, 0);
-    }
-  }
-
-  ::selection {
-    background: #c8f169;
-    color: #090c10;
-  }
-
-  .nav-link {
-    position: relative;
-    font-weight: 500;
-    display: block;
-    color: #9ca3af;
-    padding: 0.625rem 1rem;
-    border-radius: 0.5rem;
-    transition: all 0.3s ease;
-  }
-
-  .nav-link-active {
-    color: #090c10;
-    background: #c8f169;
-  }
-
-  .nav-link:hover {
-    color: #c8f169;
-  }
-
-  .nav-link::after {
-    content: '';
-    position: absolute;
-    width: 0;
-    height: 2px;
-    bottom: 0;
-    left: 50%;
-    background-color: #c8f169;
-    transition: all 0.3s ease;
-  }
-
-  .nav-link-active::after {
-    display: none;
-  }
-
-  .nav-link:hover::after {
-    width: 100%;
-    left: 0;
-  }
+::selection {
+  background: #c8f169;
+  color: #11140d;
 }
 
-/* Chatbot styles */
-.chatbot-container {
-  position: fixed;
-  bottom: 24px;
-  right: 24px;
-  z-index: 1000;
+:focus-visible {
+  outline: 2px solid #c8f169;
+  outline-offset: 3px;
 }
 
-.chatbot-box {
+.skip-link {
   position: absolute;
-  bottom: 70px;
-  right: 0;
-  width: min(380px, calc(100vw - 32px));
-  height: min(560px, calc(100vh - 120px));
-  border-radius: 16px;
-  overflow: hidden;
-  background: #11161b;
-  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.45);
-}
-
-.chatbot-box .react-chatbot-kit-chat-container {
-  width: 100%;
-  height: 100%;
-  background: #11161b;
-}
-
-.chatbot-box .react-chatbot-kit-chat-header {
-  background: #151c22;
-  color: #f5f7f8;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-  font-family: var(--font-geist-sans), sans-serif;
-}
-
-.chatbot-box .react-chatbot-kit-chat-message-container {
-  background: #0d1217;
-  padding: 18px 14px;
-}
-
-.chatbot-box .react-chatbot-kit-chat-bot-message {
+  top: 0.75rem;
+  left: 0.75rem;
+  z-index: 100;
+  transform: translateY(-160%);
+  border-radius: 0.5rem;
   background: #c8f169;
-  color: #090c10;
-  margin-left: 0;
-  max-width: 82%;
+  padding: 0.75rem 1rem;
+  color: #11140d;
+  font-weight: 600;
 }
 
-.chatbot-box .react-chatbot-kit-chat-bot-message-arrow {
-  border-right-color: #c8f169;
+.skip-link:focus {
+  transform: translateY(0);
 }
 
-.chatbot-box .react-chatbot-kit-user-chat-message {
-  background: #26313a;
-  color: #f5f7f8;
-}
-
-.chatbot-box .react-chatbot-kit-chat-input-container {
-  background: #151c22;
-  border-top: 1px solid rgba(255, 255, 255, 0.1);
-  padding: 12px;
-}
-
-.chatbot-box .react-chatbot-kit-chat-input {
-  background: #090c10;
-  color: #f5f7f8;
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  border-radius: 8px 0 0 8px;
-}
-
-.chatbot-box .react-chatbot-kit-chat-btn-send {
-  background: #c8f169;
-  color: #090c10;
-  border-radius: 0 8px 8px 0;
-}
-
-.chatbot-box .react-chatbot-kit-chat-btn-send:hover {
-  background: #d9f58d;
-}
-
-@media (max-width: 480px) {
-  .chatbot-container {
-    right: 16px;
-    bottom: 16px;
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
   }
-
-  .chatbot-box {
-    right: -4px;
-    bottom: 68px;
-    height: min(540px, calc(100vh - 104px));
-  }
-}
-
-.chatbot-button {
-  width: 56px;
-  height: 56px;
-  border-radius: 50%;
-  background-color: #c8f169;
-  color: #090c10;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  cursor: pointer;
-  box-shadow: 0 10px 30px rgba(200, 241, 105, 0.2);
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  transition: all 0.3s ease;
-}
-
-.chatbot-button:hover {
-  transform: scale(1.1);
-}
-
-.options-container {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-  margin: 12px 0 4px;
-}
-
-.option-button {
-  padding: 9px 12px;
-  border-radius: 8px;
-  background-color: rgba(200, 241, 105, 0.12);
-  color: #c8f169;
-  border: 1px solid rgba(200, 241, 105, 0.3);
-  cursor: pointer;
-  transition: all 0.3s ease;
-}
-
-.option-button:hover {
-  background-color: #c8f169;
-  color: #090c10;
-}
-
-.link-list {
-  padding: 0;
-  list-style: none;
-}
-
-.link-list-item {
-  margin: 10px 0;
-}
-
-.link-list-item-url {
-  color: #c8f169;
-  text-decoration: none;
-  display: block;
-  padding: 8px 12px;
-  border-radius: 5px;
-  background-color: rgba(255, 255, 255, 0.06);
-  transition: all 0.3s ease;
-}
-
-.link-list-item-url:hover {
-  background-color: rgba(200, 241, 105, 0.12);
-}
-
-/* Issue Form Styles */
-.issue-form {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  padding: 12px;
-  background-color: rgba(255, 255, 255, 0.06);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: 10px;
-  margin-top: 10px;
-}
-
-.form-group {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-}
-
-.form-group label {
-  font-size: 14px;
-  font-weight: 500;
-  color: #cbd5e1;
-}
-
-.form-group textarea,
-.form-group input {
-  padding: 8px 12px;
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  border-radius: 7px;
-  font-size: 14px;
-  color: #f5f7f8;
-  background-color: #090c10;
-  resize: none;
-}
-
-.submit-button {
-  padding: 8px 16px;
-  background-color: #c8f169;
-  color: #090c10;
-  border: none;
-  border-radius: 7px;
-  cursor: pointer;
-  font-weight: 500;
-  transition: background-color 0.3s ease;
-}
-
-.submit-button:hover {
-  background-color: #d9f58d;
-}
-
-.error-message {
-  color: #e53e3e;
-  font-size: 14px;
-  margin: 0;
-}
-
-.issue-form-success {
-  background-color: #d4edda;
-  color: #155724;
-  padding: 12px;
-  border-radius: 8px;
-  text-align: center;
 }

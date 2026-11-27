@@ -1,114 +1,84 @@
-"use client"
-import React, { useState } from 'react'
-import Link from 'next/link'
-import { motion } from 'framer-motion'
-import { usePathname } from 'next/navigation'
+"use client";
 
-const Navbar = () => {
-    const pathname = usePathname();
-    const [menuOpen, setMenuOpen] = useState(false);
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { useState } from "react";
 
-    return (
-        <nav className='sticky top-0 flex items-center bg-[#090c10]/95 backdrop-blur-md border-b border-white/10 w-full z-50'>
-            <motion.div
-                initial={{ opacity: 0, y: -50 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.7, ease: 'easeOut' }}
-                className='flex justify-between items-center h-20 w-full max-w-6xl mx-auto px-4'
-            >
-                <Link href="/" className="flex items-center gap-3 text-white text-base tracking-tight" aria-label="Ashish Vishwakarma home">
-                    <span className="flex items-center justify-center w-9 h-9 rounded-md bg-[#c8f169] text-[#090c10] font-black">AV</span>
-                    <span className="hidden sm:inline font-semibold">Ashish<span className="text-[#c8f169]">.</span></span>
-                </Link>
-                {/* Hamburger for mobile */}
-                <div className="absolute right-4 md:hidden">
-                    <button
-                        onClick={() => setMenuOpen(!menuOpen)}
-                        className="flex flex-col justify-center items-center w-10 h-10 rounded-md border border-white/10 hover:border-[#c8f169]/70 transition-colors"
-                        aria-label="Toggle menu"
-                        aria-expanded={menuOpen}
-                        aria-controls="mobile-navigation"
-                    >
-                        <span className={`block w-7 h-1 bg-white mb-1 transition-all duration-300 ${menuOpen ? 'rotate-45 translate-y-2' : ''}`}></span>
-                        <span className={`block w-7 h-1 bg-white mb-1 transition-all duration-300 ${menuOpen ? 'opacity-0' : ''}`}></span>
-                        <span className={`block w-7 h-1 bg-white transition-all duration-300 ${menuOpen ? '-rotate-45 -translate-y-2' : ''}`}></span>
-                    </button>
-                </div>
-                {/* Desktop Menu */}
-                <div className='hidden md:block'>
-                    <ul className='flex items-center gap-1 p-1 rounded-xl bg-white/[0.04] border border-white/10'>
-                        <li>
-                            <Link href="/" aria-current={pathname === '/' ? 'page' : undefined} className={`nav-link${pathname === '/' ? ' nav-link-active' : ''}`}>
-                                Home
-                            </Link>
-                        </li>
-                        <li>
-                            <Link href="/about" aria-current={pathname === '/about' ? 'page' : undefined} className={`nav-link${pathname === '/about' ? ' nav-link-active' : ''}`}>
-                                About Me
-                            </Link>
-                        </li>
-                        <li>
-                            <Link href="/project" aria-current={pathname === '/project' ? 'page' : undefined} className={`nav-link${pathname === '/project' ? ' nav-link-active' : ''}`}>
-                                Projects
-                            </Link>
-                        </li>
-                        <li>
-                            <Link href="/contact" aria-current={pathname === '/contact' ? 'page' : undefined} className={`nav-link${pathname === '/contact' ? ' nav-link-active' : ''}`}>
-                                Contact Me
-                            </Link>
-                        </li>
-                        <li>
-                            <Link href="/services" aria-current={pathname === '/services' ? 'page' : undefined} className={`nav-link${pathname === '/services' ? ' nav-link-active' : ''}`}>
-                                Services
-                            </Link>
-                        </li>
-                        <li>
-                            <Link href="/blog" aria-current={pathname === '/blog' ? 'page' : undefined} className={`nav-link${pathname === '/blog' ? ' nav-link-active' : ''}`}>
-                                Blog
-                            </Link>
-                        </li>
-                    </ul>
-                </div>
-                {/* Mobile Menu */}
-                {menuOpen && (
-                    <div id="mobile-navigation" className="absolute top-16 left-0 w-full bg-[#11161b] border-b border-[#c8f169]/30 shadow-2xl md:hidden z-[100]">
-                        <ul className='flex flex-col items-center gap-6 py-6'>
-                            <li>
-                                <Link href="/" className={`nav-link${pathname === '/' ? ' text-white ' : ''}`} onClick={() => setMenuOpen(false)}>
-                                    Home
-                                </Link>
-                            </li>
-                            <li>
-                                <Link href="/about" className={`nav-link${pathname === '/about' ? ' text-white ' : ''}`} onClick={() => setMenuOpen(false)}>
-                                    About Me
-                                </Link>
-                            </li>
-                            <li>
-                                <Link href="/project" className={`nav-link${pathname === '/project' ? ' text-white ' : ''}`} onClick={() => setMenuOpen(false)}>
-                                    Projects
-                                </Link>
-                            </li>
-                            <li>
-                                <Link href="/contact" className={`nav-link${pathname === '/contact' ? ' text-white ' : ''}`} onClick={() => setMenuOpen(false)}>
-                                    Contact Me
-                                </Link>
-                            </li>
-                            <li>
-                                <Link href="/services" className={`nav-link${pathname === '/services' ? ' text-white ' : ''}`} onClick={() => setMenuOpen(false)}>
-                                    Services
-                                </Link>
-                            </li>
-                            <li>
-                                <Link href="/blog" className={`nav-link${pathname === '/blog' ? ' nav-link-active' : ''}`} onClick={() => setMenuOpen(false)}>
-                                    Blog
-                                </Link>
-                            </li>
-                        </ul>
-                    </div>
-                )}
-            </motion.div>
+const links = [
+  { href: "/", label: "Home" },
+  { href: "/about", label: "About" },
+  { href: "/project", label: "Projects" },
+  { href: "/contact", label: "Contact" },
+];
+
+export default function Navbar() {
+  const pathname = usePathname();
+  const [menuOpen, setMenuOpen] = useState(false);
+
+  const renderLinks = (isMobile = false) =>
+    links.map(({ href, label }) => (
+      <li key={href}>
+        <Link
+          href={href}
+          aria-current={pathname === href ? "page" : undefined}
+          onClick={isMobile ? () => setMenuOpen(false) : undefined}
+          className={`block rounded-lg px-4 py-2.5 text-sm font-medium transition-colors ${
+            pathname === href
+              ? "bg-[#c8f169] text-[#11140d]"
+              : "text-white/65 hover:text-[#c8f169]"
+          }`}
+        >
+          {label}
+        </Link>
+      </li>
+    ));
+
+  return (
+    <header className="sticky top-0 z-50 border-b border-white/10 bg-[#0e100e]/95 backdrop-blur">
+      <nav
+        aria-label="Main navigation"
+        className="mx-auto flex h-[72px] max-w-6xl items-center justify-between px-5 sm:px-8"
+      >
+        <Link
+          href="/"
+          className="flex items-center gap-3 text-white"
+          aria-label="Ashish Vishwakarma home"
+        >
+          <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-[#c8f169] text-sm font-black text-[#11140d]">
+            AV
+          </span>
+          <span className="font-semibold tracking-tight">
+            Ashish<span className="text-[#c8f169]">.</span>
+          </span>
+        </Link>
+
+        <ul className="hidden items-center gap-1 md:flex">{renderLinks()}</ul>
+
+        <button
+          type="button"
+          className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-white/15 text-white transition-colors hover:border-[#c8f169] hover:text-[#c8f169] md:hidden"
+          onClick={() => setMenuOpen((open) => !open)}
+          aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"}
+          aria-expanded={menuOpen}
+          aria-controls={menuOpen ? "mobile-navigation" : undefined}
+        >
+          <span className="text-xl leading-none" aria-hidden="true">
+            {menuOpen ? "×" : "☰"}
+          </span>
+        </button>
+      </nav>
+
+      {menuOpen && (
+        <nav
+          id="mobile-navigation"
+          aria-label="Mobile navigation"
+          className="border-t border-white/10 bg-[#121511] px-5 py-3 md:hidden"
+        >
+          <ul className="mx-auto flex max-w-6xl flex-col gap-1">
+            {renderLinks(true)}
+          </ul>
         </nav>
-    )
+      )}
+    </header>
+  );
 }
-
-export default Navbar
