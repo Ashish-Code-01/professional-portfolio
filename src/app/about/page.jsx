@@ -46,7 +46,7 @@ export default function AboutPage() {
             <div className="mt-6 max-w-2xl space-y-4 text-lg leading-8 text-white/70">
               <p>
                 I’m a full-stack developer based in Mumbai, India. For over
-                three years, I’ve worked on projects ranging from business
+                Two years, I’ve worked on projects ranging from business
                 websites to full-stack web applications.
               </p>
               <p>
